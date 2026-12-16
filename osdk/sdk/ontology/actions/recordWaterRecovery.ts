@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordWaterRecovery {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    contaminationLevel: {
-      displayName: 'ContaminationLevel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,29 +47,47 @@ export namespace recordWaterRecovery {
       nullable: false;
       type: 'string';
     };
+    isRecycled: {
+      displayName: 'IsRecycled';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    recordedAt: {
+      displayName: 'RecordedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     recoveredLiters: {
       displayName: 'RecoveredLiters';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    recoveryEfficiency: {
-      displayName: 'RecoveryEfficiency';
+    recoveryEfficiencyPercent: {
+      displayName: 'RecoveryEfficiencyPercent';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    recoveryTimestamp: {
-      displayName: 'RecoveryTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    reusedForNextCycle: {
-      displayName: 'ReusedForNextCycle';
+    runoffLiters: {
+      displayName: 'RunoffLiters';
       multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +104,10 @@ export namespace recordWaterRecovery {
   };
 
   /**
-   * Log water recovery metrics and efficiency for a completed cleaning cycle.
+   * Record the volume of water recovered and runoff during a façade cleaning operation.
    */
   export interface Params {
-    readonly contaminationLevel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace recordWaterRecovery {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isRecycled?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly recoveredLiters: ActionParam.PrimitiveType<'double'>;
 
-    readonly recoveryEfficiency: ActionParam.PrimitiveType<'double'>;
+    readonly recoveryEfficiencyPercent: ActionParam.PrimitiveType<'double'>;
 
-    readonly recoveryTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reusedForNextCycle?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly runoffLiters: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordWaterRecovery {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Log water recovery metrics and efficiency for a completed cleaning cycle.
+     * Record the volume of water recovered and runoff during a façade cleaning operation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordWaterRecovery.Params,
@@ -132,29 +156,32 @@ export namespace recordWaterRecovery {
 }
 
 /**
- * Log water recovery metrics and efficiency for a completed cleaning cycle.
+ * Record the volume of water recovered and runoff during a façade cleaning operation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} contaminationLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRecycled]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
  * @param {ActionParam.PrimitiveType<"double">} recoveredLiters
- * @param {ActionParam.PrimitiveType<"double">} recoveryEfficiency
- * @param {ActionParam.PrimitiveType<"timestamp">} [recoveryTimestamp]
- * @param {ActionParam.PrimitiveType<"boolean">} [reusedForNextCycle]
+ * @param {ActionParam.PrimitiveType<"double">} recoveryEfficiencyPercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} runoffLiters
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordWaterRecovery extends ActionDefinition<recordWaterRecovery.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordWaterRecovery';
-    description: 'Log water recovery metrics and efficiency for a completed cleaning cycle.';
+    description: 'Record the volume of water recovered and runoff during a façade cleaning operation.';
     displayName: 'Record Water Recovery';
     modifiedEntities: {
       WaterRecoveryRecord: {

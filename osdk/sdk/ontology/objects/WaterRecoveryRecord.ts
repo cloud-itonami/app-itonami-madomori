@@ -17,16 +17,19 @@ import type {
 
 export namespace WaterRecoveryRecord {
   export type PropertyKeys =
-    | 'contaminationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isRecycled'
+    | 'ontologyVerificationState'
+    | 'recordedAt'
     | 'recoveredLiters'
-    | 'recoveryEfficiency'
-    | 'recoveryTimestamp'
-    | 'reusedForNextCycle'
+    | 'recoveryEfficiencyPercent'
+    | 'repositoryAnchorId'
+    | 'runoffLiters'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,9 +41,9 @@ export namespace WaterRecoveryRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ContaminationLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly contaminationLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +77,45 @@ export namespace WaterRecoveryRecord {
     /**
      *   property status: active
      *
+     *   display name: 'IsRecycled'
+     */
+    readonly isRecycled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordedAt'
+     */
+    readonly recordedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RecoveredLiters'
      */
     readonly recoveredLiters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecoveryEfficiency'
+     *   display name: 'RecoveryEfficiencyPercent'
      */
-    readonly recoveryEfficiency: $PropType['double'] | undefined;
+    readonly recoveryEfficiencyPercent: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecoveryTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recoveryTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReusedForNextCycle'
+     *   display name: 'RunoffLiters'
      */
-    readonly reusedForNextCycle: $PropType['boolean'] | undefined;
+    readonly runoffLiters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface WaterRecoveryRecord extends $ObjectTypeDefinition {
     strictProps: WaterRecoveryRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WaterRecoveryRecord';
-    description: 'Record of water recovery and recycling metrics from the cleaning operation.';
+    description: 'Record of recovered cleaning water and runoff management during façade operations.';
     displayName: 'Water Recovery Record';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface WaterRecoveryRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourcePath: $ObjectMetadata.Link<CoveragePath, false>;
@@ -161,9 +182,9 @@ export interface WaterRecoveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ContaminationLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      contaminationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +218,45 @@ export interface WaterRecoveryRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsRecycled'
+       */
+      isRecycled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordedAt'
+       */
+      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RecoveredLiters'
        */
       recoveredLiters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecoveryEfficiency'
+       *   display name: 'RecoveryEfficiencyPercent'
        */
-      recoveryEfficiency: $PropertyDef<'double', 'nullable', 'single'>;
+      recoveryEfficiencyPercent: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecoveryTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      recoveryTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReusedForNextCycle'
+       *   display name: 'RunoffLiters'
        */
-      reusedForNextCycle: $PropertyDef<'boolean', 'nullable', 'single'>;
+      runoffLiters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

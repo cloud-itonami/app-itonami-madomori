@@ -14,7 +14,9 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AdhesionState,
   CoveragePath,
+  RepositoryAnchor,
   MadomoriFacade,
+  SekaiShushuDomain,
   SocialPostDispatch,
   WaterRecoveryRecord,
   WindEnvelope,

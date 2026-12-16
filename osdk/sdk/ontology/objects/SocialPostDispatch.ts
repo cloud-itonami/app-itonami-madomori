@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoveragePath } from './CoveragePath.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +16,31 @@ import type {
 
 export namespace SocialPostDispatch {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'dispatchedAt'
     | 'egressPermitted'
+    | 'engagementScore'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mediaUrl'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'postState'
-    | 'publishedAt'
-    | 'scheduledAt'
+    | 'postContent'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly sourcePath: $SingleLinkAccessor<CoveragePath>;
-  }
+  export type Links = {};
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,9 +50,21 @@ export namespace SocialPostDispatch {
     /**
      *   property status: active
      *
+     *   display name: 'DispatchedAt'
+     */
+    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EngagementScore'
+     */
+    readonly engagementScore: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +86,15 @@ export namespace SocialPostDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'MediaUrl'
+     *   display name: 'IsPublished'
      */
-    readonly mediaUrl: $PropType['string'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +104,15 @@ export namespace SocialPostDispatch {
     /**
      *   property status: active
      *
-     *   display name: 'PostState'
+     *   display name: 'PostContent'
      */
-    readonly postState: $PropType['string'] | undefined;
+    readonly postContent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ScheduledAt'
-     */
-    readonly scheduledAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface SocialPostDispatch extends $ObjectTypeDefinition {
     strictProps: SocialPostDispatch.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialPostDispatch';
-    description: 'State machine for dispatching social media posts about completed cleaning operations.';
+    description: 'Social media post dispatch record for public communication of façade cleaning operations.';
     displayName: 'Social Post Dispatch';
     icon: {
       type: 'blueprint';
@@ -146,18 +164,22 @@ export interface SocialPostDispatch extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      sourcePath: $ObjectMetadata.Link<CoveragePath, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,9 +189,21 @@ export interface SocialPostDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'DispatchedAt'
+       */
+      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EngagementScore'
+       */
+      engagementScore: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +225,15 @@ export interface SocialPostDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MediaUrl'
+       *   display name: 'IsPublished'
        */
-      mediaUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +243,15 @@ export interface SocialPostDispatch extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PostState'
+       *   display name: 'PostContent'
        */
-      postState: $PropertyDef<'string', 'nullable', 'single'>;
+      postContent: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ScheduledAt'
-       */
-      scheduledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
