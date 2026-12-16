@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CoveragePath } from './CoveragePath.js';
+import type { MadomoriFacade } from './MadomoriFacade.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,45 @@ import type {
 
 export namespace AdhesionState {
   export type PropertyKeys =
-    | 'adhesionForceN'
+    | 'adhesionForceNewtons'
+    | 'canonicalTargetId'
+    | 'cradleId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isAdhered'
-    | 'lastCheck'
-    | 'slipThresholdN'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'vacuumPressurePa'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly sourcePath: $SingleLinkAccessor<CoveragePath>;
+    readonly parentFacade: $SingleLinkAccessor<MadomoriFacade>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdhesionForceN'
+     *   display name: 'AdhesionForceNewtons'
      */
-    readonly adhesionForceN: $PropType['double'] | undefined;
+    readonly adhesionForceNewtons: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CradleId'
+     */
+    readonly cradleId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +95,15 @@ export namespace AdhesionState {
     /**
      *   property status: active
      *
-     *   display name: 'LastCheck'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCheck: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SlipThresholdN'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly slipThresholdN: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace AdhesionState {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +158,7 @@ export interface AdhesionState extends $ObjectTypeDefinition {
     strictProps: AdhesionState.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AdhesionState';
-    description: 'Cradle adhesion and vacuum state tracking for fall-risk mitigation.';
+    description: 'Cradle-to-façade adhesion verification state ensuring safe attachment during operations.';
     displayName: 'Adhesion State';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface AdhesionState extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourcePath: $ObjectMetadata.Link<CoveragePath, false>;
+      parentFacade: $ObjectMetadata.Link<MadomoriFacade, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,21 @@ export interface AdhesionState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdhesionForceN'
+       *   display name: 'AdhesionForceNewtons'
        */
-      adhesionForceN: $PropertyDef<'double', 'nullable', 'single'>;
+      adhesionForceNewtons: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CradleId'
+       */
+      cradleId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +236,15 @@ export interface AdhesionState extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCheck'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCheck: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SlipThresholdN'
+       *   display name: 'RepositoryAnchorId'
        */
-      slipThresholdN: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +263,12 @@ export interface AdhesionState extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.AdhesionState';
     status: 'ACTIVE';

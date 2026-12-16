@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateBoustrophedonPath {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    agentBudgetMinutes: {
-      displayName: 'AgentBudgetMinutes';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    coverageRatio: {
-      displayName: 'CoverageRatio';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,8 +53,38 @@ export namespace generateBoustrophedonPath {
       nullable: false;
       type: 'string';
     };
-    pathLengthMeters: {
-      displayName: 'PathLengthMeters';
+    isOptimized: {
+      displayName: 'IsOptimized';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    pathAlgorithm: {
+      displayName: 'PathAlgorithm';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    segmentCount: {
+      displayName: 'SegmentCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    totalLengthMeters: {
+      displayName: 'TotalLengthMeters';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -77,21 +101,13 @@ export namespace generateBoustrophedonPath {
       nullable: false;
       type: 'string';
     };
-    waterBudgetLiters: {
-      displayName: 'WaterBudgetLiters';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Generate an S-shape coverage path over the pane grid for a given façade.
+   * Generate an optimized boustrophedon coverage path for a façade segment, accounting for wind envelope constraints.
    */
   export interface Params {
-    readonly agentBudgetMinutes: ActionParam.PrimitiveType<'integer'>;
-
-    readonly coverageRatio?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,19 +121,27 @@ export namespace generateBoustrophedonPath {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly pathLengthMeters: ActionParam.PrimitiveType<'double'>;
+    readonly isOptimized?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pathAlgorithm: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly segmentCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly totalLengthMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly waterBudgetLiters: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate an S-shape coverage path over the pane grid for a given façade.
+     * Generate an optimized boustrophedon coverage path for a façade segment, accounting for wind envelope constraints.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateBoustrophedonPath.Params,
@@ -132,29 +156,32 @@ export namespace generateBoustrophedonPath {
 }
 
 /**
- * Generate an S-shape coverage path over the pane grid for a given façade.
+ * Generate an optimized boustrophedon coverage path for a façade segment, accounting for wind envelope constraints.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} agentBudgetMinutes
- * @param {ActionParam.PrimitiveType<"double">} [coverageRatio]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} pathLengthMeters
+ * @param {ActionParam.PrimitiveType<"boolean">} [isOptimized]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pathAlgorithm
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} segmentCount
+ * @param {ActionParam.PrimitiveType<"double">} totalLengthMeters
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} waterBudgetLiters
  */
 export interface generateBoustrophedonPath extends ActionDefinition<generateBoustrophedonPath.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateBoustrophedonPath';
-    description: 'Generate an S-shape coverage path over the pane grid for a given façade.';
+    description: 'Generate an optimized boustrophedon coverage path for a façade segment, accounting for wind envelope constraints.';
     displayName: 'Generate Boustrophedon Path';
     modifiedEntities: {
       CoveragePath: {

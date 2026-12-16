@@ -17,6 +17,18 @@ export namespace emitKotobaDatomLog {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    commissionedAt: {
+      displayName: 'CommissionedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,28 +65,28 @@ export namespace emitKotobaDatomLog {
       nullable: false;
       type: 'string';
     };
-    lastInspection: {
-      displayName: 'LastInspection';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'boolean';
     };
-    paneColumns: {
-      displayName: 'PaneColumns';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    surfaceAreaSquareMeters: {
+      displayName: 'SurfaceAreaSquareMeters';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
-    };
-    paneRows: {
-      displayName: 'PaneRows';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
-    totalPaneArea: {
-      displayName: 'TotalPaneArea';
-      multiplicity: false;
-      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -92,10 +104,14 @@ export namespace emitKotobaDatomLog {
   };
 
   /**
-   * Emit EAVT Datom log entries to the Kotoba knowledge graph for provenance tracking.
+   * Emit a Kotoba EAVT Datom log entry recording the current state of a façade operation for provenance tracking.
    */
   export interface Params {
     readonly buildingName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly commissionedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +125,13 @@ export namespace emitKotobaDatomLog {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastInspection?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly paneColumns: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly paneRows?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalPaneArea?: ActionParam.PrimitiveType<'double'> | null;
+    readonly surfaceAreaSquareMeters: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace emitKotobaDatomLog {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emit EAVT Datom log entries to the Kotoba knowledge graph for provenance tracking.
+     * Emit a Kotoba EAVT Datom log entry recording the current state of a façade operation for provenance tracking.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitKotobaDatomLog.Params,
@@ -140,30 +156,32 @@ export namespace emitKotobaDatomLog {
 }
 
 /**
- * Emit EAVT Datom log entries to the Kotoba knowledge graph for provenance tracking.
+ * Emit a Kotoba EAVT Datom log entry recording the current state of a façade operation for provenance tracking.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} buildingName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [commissionedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"integer">} floorCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastInspection]
- * @param {ActionParam.PrimitiveType<"integer">} paneColumns
- * @param {ActionParam.PrimitiveType<"integer">} [paneRows]
- * @param {ActionParam.PrimitiveType<"double">} [totalPaneArea]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} surfaceAreaSquareMeters
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitKotobaDatomLog extends ActionDefinition<emitKotobaDatomLog.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitKotobaDatomLog';
-    description: 'Emit EAVT Datom log entries to the Kotoba knowledge graph for provenance tracking.';
+    description: 'Emit a Kotoba EAVT Datom log entry recording the current state of a façade operation for provenance tracking.';
     displayName: 'Emit Kotoba Datom Log';
     modifiedEntities: {
       MadomoriFacade: {

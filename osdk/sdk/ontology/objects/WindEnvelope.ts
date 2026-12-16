@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MadomoriFacade } from './MadomoriFacade.js';
+import type { CoveragePath } from './CoveragePath.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +18,34 @@ import type {
 
 export namespace WindEnvelope {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'envelopeStatus'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gustThresholdMs'
-    | 'lastEvaluated'
-    | 'maxSwayAngleDeg'
-    | 'maxWindSpeedMs'
+    | 'gustThresholdKph'
+    | 'isWithinEnvelope'
+    | 'maxSwayAngleDegrees'
+    | 'maxWindSpeedMps'
+    | 'measuredAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly constrainedPath: $SingleLinkAccessor<CoveragePath>;
     readonly parentFacade: $SingleLinkAccessor<MadomoriFacade>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +67,6 @@ export namespace WindEnvelope {
     /**
      *   property status: active
      *
-     *   display name: 'EnvelopeStatus'
-     */
-    readonly envelopeStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +79,45 @@ export namespace WindEnvelope {
     /**
      *   property status: active
      *
-     *   display name: 'GustThresholdMs'
+     *   display name: 'GustThresholdKph'
      */
-    readonly gustThresholdMs: $PropType['double'] | undefined;
+    readonly gustThresholdKph: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluated'
+     *   display name: 'IsWithinEnvelope'
      */
-    readonly lastEvaluated: $PropType['timestamp'] | undefined;
+    readonly isWithinEnvelope: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxSwayAngleDeg'
+     *   display name: 'MaxSwayAngleDegrees'
      */
-    readonly maxSwayAngleDeg: $PropType['double'] | undefined;
+    readonly maxSwayAngleDegrees: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxWindSpeedMs'
+     *   display name: 'MaxWindSpeedMps'
      */
-    readonly maxWindSpeedMs: $PropType['double'] | undefined;
+    readonly maxWindSpeedMps: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MeasuredAt'
+     */
+    readonly measuredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface WindEnvelope extends $ObjectTypeDefinition {
     strictProps: WindEnvelope.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WindEnvelope';
-    description: 'Wind speed and sway envelope constraints for safe cradle operation at altitude.';
+    description: 'Environmental wind and structural sway constraints bounding safe cradle operation on a façade.';
     displayName: 'Wind/Sway Envelope';
     icon: {
       type: 'blueprint';
@@ -146,18 +169,25 @@ export interface WindEnvelope extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      constrainedPath: $ObjectMetadata.Link<CoveragePath, false>;
       parentFacade: $ObjectMetadata.Link<MadomoriFacade, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +209,6 @@ export interface WindEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnvelopeStatus'
-       */
-      envelopeStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +221,45 @@ export interface WindEnvelope extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GustThresholdMs'
+       *   display name: 'GustThresholdKph'
        */
-      gustThresholdMs: $PropertyDef<'double', 'nullable', 'single'>;
+      gustThresholdKph: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluated'
+       *   display name: 'IsWithinEnvelope'
        */
-      lastEvaluated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isWithinEnvelope: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxSwayAngleDeg'
+       *   display name: 'MaxSwayAngleDegrees'
        */
-      maxSwayAngleDeg: $PropertyDef<'double', 'nullable', 'single'>;
+      maxSwayAngleDegrees: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxWindSpeedMs'
+       *   display name: 'MaxWindSpeedMps'
        */
-      maxWindSpeedMs: $PropertyDef<'double', 'nullable', 'single'>;
+      maxWindSpeedMps: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MeasuredAt'
+       */
+      measuredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

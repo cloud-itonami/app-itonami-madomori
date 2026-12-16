@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-madomori")
   (:iri-base "https://itonami.cloud/ns/madomori-facade-robotics#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :madomori-facade-robotics/MadomoriFacade
     (:extends [:kotoba/Resource])
-    (:implements [:madomori-facade-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :madomori-facade-robotics/entityId)
-    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/buildingName :madomori-facade-robotics/floorCount :madomori-facade-robotics/paneColumns :madomori-facade-robotics/paneRows :madomori-facade-robotics/totalPaneArea :madomori-facade-robotics/lastInspection])
-    (:invariant "A façade must have paneColumns > 0 and paneRows > 0; totalPaneArea must be positive.")
-    (:meaning "governs the façade pane grid and cleaning constraints"))
+    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/buildingName :madomori-facade-robotics/floorCount :madomori-facade-robotics/surfaceAreaSquareMeters :madomori-facade-robotics/commissionedAt :madomori-facade-robotics/isActive])
+    (:invariant "A MadomoriFacade must have at least one active CoveragePath and a current WindEnvelope before any AdhesionState can be verified.")
+    (:meaning "governed-artifact"))
 
   (class :madomori-facade-robotics/CoveragePath
     (:extends [:kotoba/Resource])
-    (:implements [:madomori-facade-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :madomori-facade-robotics/entityId)
-    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/pathLengthMeters :madomori-facade-robotics/waterBudgetLiters :madomori-facade-robotics/agentBudgetMinutes :madomori-facade-robotics/coverageRatio :madomori-facade-robotics/generatedAt])
-    (:invariant "coverageRatio must be in [0.0, 1.0]; pathLengthMeters must be positive.")
-    (:meaning "ensures boustrophedon path validity and budget allocation"))
+    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/pathAlgorithm :madomori-facade-robotics/totalLengthMeters :madomori-facade-robotics/segmentCount :madomori-facade-robotics/generatedAt :madomori-facade-robotics/isOptimized])
+    (:invariant "A CoveragePath must be constrained by a WindEnvelope whose isWithinEnvelope is true at generation time.")
+    (:meaning "operational-plan"))
 
   (class :madomori-facade-robotics/WindEnvelope
     (:extends [:kotoba/Resource])
-    (:implements [:madomori-facade-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :madomori-facade-robotics/entityId)
-    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/maxWindSpeedMs :madomori-facade-robotics/maxSwayAngleDeg :madomori-facade-robotics/gustThresholdMs :madomori-facade-robotics/envelopeStatus :madomori-facade-robotics/lastEvaluated])
-    (:invariant "envelopeStatus must be one of clear, caution, or halt; maxWindSpeedMs must be positive.")
-    (:meaning "enforces safe wind and sway thresholds for cradle operation"))
+    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/maxWindSpeedMps :madomori-facade-robotics/maxSwayAngleDegrees :madomori-facade-robotics/gustThresholdKph :madomori-facade-robotics/measuredAt :madomori-facade-robotics/isWithinEnvelope])
+    (:invariant "A WindEnvelope must always have a measuredAt timestamp no older than 30 minutes before any cradle operation.")
+    (:meaning "safety-boundary"))
 
   (class :madomori-facade-robotics/AdhesionState
     (:extends [:kotoba/Resource])
-    (:implements [:madomori-facade-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :madomori-facade-robotics/entityId)
-    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/vacuumPressurePa :madomori-facade-robotics/adhesionForceN :madomori-facade-robotics/isAdhered :madomori-facade-robotics/slipThresholdN :madomori-facade-robotics/lastCheck])
-    (:invariant "If isAdhered is false, then adhesionForceN must be below slipThresholdN.")
-    (:meaning "tracks cradle adhesion integrity for fall-risk mitigation"))
-
-  (class :madomori-facade-robotics/SocialPostDispatch
-    (:extends [:kotoba/Resource])
-    (:implements [:madomori-facade-robotics/DomainGovernedArtifact])
-    (:primary-key :madomori-facade-robotics/entityId)
-    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/platform :madomori-facade-robotics/postState :madomori-facade-robotics/mediaUrl :madomori-facade-robotics/scheduledAt :madomori-facade-robotics/publishedAt])
-    (:invariant "postState transitions must follow: draft → queued → published → archived; publishedAt must be null unless postState is published or archived")
-    (:meaning "manages the social post state machine lifecycle"))
+    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/adhesionForceNewtons :madomori-facade-robotics/vacuumPressurePa :madomori-facade-robotics/verifiedAt :madomori-facade-robotics/isAdhered :madomori-facade-robotics/cradleId])
+    (:invariant "An AdhesionState must have isAdhered equal to true before any CoveragePath segment execution begins.")
+    (:meaning "safety-verification"))
 
   (class :madomori-facade-robotics/WaterRecoveryRecord
     (:extends [:kotoba/Resource])
-    (:implements [:madomori-facade-robotics/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :madomori-facade-robotics/entityId)
-    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/recoveredLiters :madomori-facade-robotics/recoveryEfficiency :madomori-facade-robotics/contaminationLevel :madomori-facade-robotics/reusedForNextCycle :madomori-facade-robotics/recoveryTimestamp])
-    (:invariant "recoveryEfficiency must be in [0.0, 1.0]; reusedForNextCycle is true only if recoveryEfficiency > 0.5.")
-    (:meaning "validates water recovery efficiency and reuse eligibility"))
+    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/recoveredLiters :madomori-facade-robotics/runoffLiters :madomori-facade-robotics/recoveryEfficiencyPercent :madomori-facade-robotics/recordedAt :madomori-facade-robotics/isRecycled])
+    (:invariant "A WaterRecoveryRecord must have recoveryEfficiencyPercent greater than zero for any operation with recoveredLiters above threshold.")
+    (:meaning "environmental-accounting"))
+
+  (class :madomori-facade-robotics/SocialPostDispatch
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :madomori-facade-robotics/entityId)
+    (:required [:madomori-facade-robotics/entityId :madomori-facade-robotics/platform :madomori-facade-robotics/postContent :madomori-facade-robotics/dispatchedAt :madomori-facade-robotics/isPublished :madomori-facade-robotics/engagementScore])
+    (:invariant "A SocialPostDispatch must not have isPublished set to true unless the associated façade operation has a completed WaterRecoveryRecord.")
+    (:meaning "public-communication"))
 
   (relation :madomori-facade-robotics/facadeHasCoveragePath
     (:from :madomori-facade-robotics/MadomoriFacade)
@@ -68,55 +76,67 @@
     (:to :madomori-facade-robotics/WindEnvelope)
     (:foreign-key :madomori-facade-robotics/entityId))
 
-  (relation :madomori-facade-robotics/coveragePathTriggersAdhesionCheck
+  (relation :madomori-facade-robotics/coveragePathConstrainedByWindEnvelope
     (:from :madomori-facade-robotics/CoveragePath)
+    (:to :madomori-facade-robotics/WindEnvelope)
+    (:foreign-key :madomori-facade-robotics/entityId))
+
+  (relation :madomori-facade-robotics/adhesionStateBelongsToFacade
+    (:from :madomori-facade-robotics/MadomoriFacade)
     (:to :madomori-facade-robotics/AdhesionState)
     (:foreign-key :madomori-facade-robotics/entityId))
 
-  (relation :madomori-facade-robotics/coveragePathProducesSocialPost
-    (:from :madomori-facade-robotics/CoveragePath)
-    (:to :madomori-facade-robotics/SocialPostDispatch)
-    (:foreign-key :madomori-facade-robotics/entityId))
-
-  (relation :madomori-facade-robotics/coveragePathYieldsWaterRecovery
+  (relation :madomori-facade-robotics/coveragePathProducesWaterRecovery
     (:from :madomori-facade-robotics/CoveragePath)
     (:to :madomori-facade-robotics/WaterRecoveryRecord)
     (:foreign-key :madomori-facade-robotics/entityId))
+
+  (cross-relation :madomori-facade-robotics/madomoriFacadeRoboticsToRepositoryAnchor
+    (:from :madomori-facade-robotics/MadomoriFacade)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :madomori-facade-robotics/repositoryAnchorId))
+
+  (cross-relation :madomori-facade-robotics/madomoriFacadeRoboticsToCanonicalParent
+    (:from :madomori-facade-robotics/MadomoriFacade)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :madomori-facade-robotics/canonicalTargetId))
 
   (action :madomori-facade-robotics/generate-boustrophedon-path
     (:target :madomori-facade-robotics/CoveragePath)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate an S-shape coverage path over the pane grid for a given façade."))
+    (:meaning "Generate an optimized boustrophedon coverage path for a façade segment, accounting for wind envelope constraints."))
 
   (action :madomori-facade-robotics/evaluate-wind-sway-envelope
     (:target :madomori-facade-robotics/WindEnvelope)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Re-evaluate wind speed and sway constraints against current conditions."))
+    (:meaning "Evaluate current wind and sway conditions against the safe operating envelope for cradle operations."))
 
   (action :madomori-facade-robotics/verify-cradle-adhesion
     (:target :madomori-facade-robotics/AdhesionState)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run adhesion verification check and update vacuum and force readings."))
-
-  (action :madomori-facade-robotics/dispatch-social-post
-    (:target :madomori-facade-robotics/SocialPostDispatch)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Advance the social post state machine from draft to queued or published."))
+    (:meaning "Verify and record the adhesion state of a cleaning cradle attached to the façade surface."))
 
   (action :madomori-facade-robotics/record-water-recovery
     (:target :madomori-facade-robotics/WaterRecoveryRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Log water recovery metrics and efficiency for a completed cleaning cycle."))
+    (:meaning "Record the volume of water recovered and runoff during a façade cleaning operation."))
+
+  (action :madomori-facade-robotics/dispatch-social-post
+    (:target :madomori-facade-robotics/SocialPostDispatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch a social media post communicating the status or completion of a façade cleaning operation."))
 
   (action :madomori-facade-robotics/emit-kotoba-datom-log
     (:target :madomori-facade-robotics/MadomoriFacade)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Emit EAVT Datom log entries to the Kotoba knowledge graph for provenance tracking."))
+    (:meaning "Emit a Kotoba EAVT Datom log entry recording the current state of a façade operation for provenance tracking."))
 
 )

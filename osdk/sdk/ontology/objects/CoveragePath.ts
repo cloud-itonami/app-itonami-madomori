@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { MadomoriFacade } from './MadomoriFacade.js';
-import type { AdhesionState } from './AdhesionState.js';
-import type { SocialPostDispatch } from './SocialPostDispatch.js';
+import type { WindEnvelope } from './WindEnvelope.js';
 import type { WaterRecoveryRecord } from './WaterRecoveryRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,23 +19,25 @@ import type {
 
 export namespace CoveragePath {
   export type PropertyKeys =
-    | 'agentBudgetMinutes'
-    | 'coverageRatio'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'generatedAt'
     | 'governanceStatus'
-    | 'pathLengthMeters'
+    | 'isOptimized'
+    | 'ontologyVerificationState'
+    | 'pathAlgorithm'
+    | 'repositoryAnchorId'
+    | 'segmentCount'
+    | 'totalLengthMeters'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'waterBudgetLiters';
+    | 'validationDigest';
 
   export interface Links {
-    readonly adhesionStates: AdhesionState.ObjectSet;
+    readonly constrainingWindEnvelopes: WindEnvelope.ObjectSet;
     readonly parentFacade: $SingleLinkAccessor<MadomoriFacade>;
-    readonly socialPosts: SocialPostDispatch.ObjectSet;
     readonly waterRecoveryRecords: WaterRecoveryRecord.ObjectSet;
   }
 
@@ -44,15 +45,9 @@ export namespace CoveragePath {
     /**
      *   property status: active
      *
-     *   display name: 'AgentBudgetMinutes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agentBudgetMinutes: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoverageRatio'
-     */
-    readonly coverageRatio: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +87,39 @@ export namespace CoveragePath {
     /**
      *   property status: active
      *
-     *   display name: 'PathLengthMeters'
+     *   display name: 'IsOptimized'
      */
-    readonly pathLengthMeters: $PropType['double'] | undefined;
+    readonly isOptimized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PathAlgorithm'
+     */
+    readonly pathAlgorithm: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SegmentCount'
+     */
+    readonly segmentCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalLengthMeters'
+     */
+    readonly totalLengthMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -107,12 +132,6 @@ export namespace CoveragePath {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WaterBudgetLiters'
-     */
-    readonly waterBudgetLiters: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -143,7 +162,7 @@ export interface CoveragePath extends $ObjectTypeDefinition {
     strictProps: CoveragePath.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoveragePath';
-    description: 'A boustrophedon S-shape path over the pane grid with per-pane water and agent budget.';
+    description: 'A boustrophedon (ox-plowing) path pattern for systematic façade cleaning coverage.';
     displayName: 'Coverage Path';
     icon: {
       type: 'blueprint';
@@ -152,15 +171,14 @@ export interface CoveragePath extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      adhesionStates: $ObjectMetadata.Link<AdhesionState, true>;
+      constrainingWindEnvelopes: $ObjectMetadata.Link<WindEnvelope, true>;
       parentFacade: $ObjectMetadata.Link<MadomoriFacade, false>;
-      socialPosts: $ObjectMetadata.Link<SocialPostDispatch, true>;
       waterRecoveryRecords: $ObjectMetadata.Link<WaterRecoveryRecord, true>;
     };
     pluralDisplayName: '';
@@ -170,15 +188,9 @@ export interface CoveragePath extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentBudgetMinutes'
+       *   display name: 'CanonicalTargetId'
        */
-      agentBudgetMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoverageRatio'
-       */
-      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +230,39 @@ export interface CoveragePath extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PathLengthMeters'
+       *   display name: 'IsOptimized'
        */
-      pathLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
+      isOptimized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PathAlgorithm'
+       */
+      pathAlgorithm: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SegmentCount'
+       */
+      segmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalLengthMeters'
+       */
+      totalLengthMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,12 +275,6 @@ export interface CoveragePath extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WaterBudgetLiters'
-       */
-      waterBudgetLiters: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.CoveragePath';
     status: 'ACTIVE';

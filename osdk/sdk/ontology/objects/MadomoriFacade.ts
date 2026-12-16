@@ -3,6 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CoveragePath } from './CoveragePath.js';
 import type { WindEnvelope } from './WindEnvelope.js';
+import type { AdhesionState } from './AdhesionState.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,21 +22,26 @@ import type {
 export namespace MadomoriFacade {
   export type PropertyKeys =
     | 'buildingName'
+    | 'canonicalTargetId'
+    | 'commissionedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'floorCount'
     | 'governanceStatus'
-    | 'lastInspection'
-    | 'paneColumns'
-    | 'paneRows'
-    | 'totalPaneArea'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'surfaceAreaSquareMeters'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly adhesionStates: AdhesionState.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly coveragePaths: CoveragePath.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly windEnvelopes: WindEnvelope.ObjectSet;
   }
 
@@ -44,6 +52,18 @@ export namespace MadomoriFacade {
      *   display name: 'BuildingName'
      */
     readonly buildingName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CommissionedAt'
+     */
+    readonly commissionedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -83,27 +103,27 @@ export namespace MadomoriFacade {
     /**
      *   property status: active
      *
-     *   display name: 'LastInspection'
+     *   display name: 'IsActive'
      */
-    readonly lastInspection: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaneColumns'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly paneColumns: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaneRows'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly paneRows: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalPaneArea'
+     *   display name: 'SurfaceAreaSquareMeters'
      */
-    readonly totalPaneArea: $PropType['double'] | undefined;
+    readonly surfaceAreaSquareMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -146,8 +166,8 @@ export interface MadomoriFacade extends $ObjectTypeDefinition {
     strictProps: MadomoriFacade.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MadomoriFacade';
-    description: 'A high-rise building façade segment with pane grid geometry and cleaning constraints.';
-    displayName: 'Façade';
+    description: 'A high-rise building façade segment targeted for autonomous window-cleaning operations.';
+    displayName: 'Façade Structure';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,13 +175,16 @@ export interface MadomoriFacade extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      adhesionStates: $ObjectMetadata.Link<AdhesionState, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       coveragePaths: $ObjectMetadata.Link<CoveragePath, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       windEnvelopes: $ObjectMetadata.Link<WindEnvelope, true>;
     };
     pluralDisplayName: '';
@@ -174,6 +197,18 @@ export interface MadomoriFacade extends $ObjectTypeDefinition {
        *   display name: 'BuildingName'
        */
       buildingName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CommissionedAt'
+       */
+      commissionedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +248,27 @@ export interface MadomoriFacade extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastInspection'
+       *   display name: 'IsActive'
        */
-      lastInspection: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaneColumns'
+       *   display name: 'OntologyVerificationState'
        */
-      paneColumns: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaneRows'
+       *   display name: 'RepositoryAnchorId'
        */
-      paneRows: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalPaneArea'
+       *   display name: 'SurfaceAreaSquareMeters'
        */
-      totalPaneArea: $PropertyDef<'double', 'nullable', 'single'>;
+      surfaceAreaSquareMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

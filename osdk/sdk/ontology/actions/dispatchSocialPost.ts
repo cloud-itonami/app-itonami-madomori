@@ -11,8 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace dispatchSocialPost {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    dispatchedAt: {
+      displayName: 'DispatchedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
@@ -22,6 +34,12 @@ export namespace dispatchSocialPost {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engagementScore: {
+      displayName: 'EngagementScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -41,10 +59,16 @@ export namespace dispatchSocialPost {
       nullable: false;
       type: 'string';
     };
-    mediaUrl: {
-      displayName: 'MediaUrl';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     platform: {
@@ -53,23 +77,17 @@ export namespace dispatchSocialPost {
       nullable: false;
       type: 'string';
     };
-    postState: {
-      displayName: 'PostState';
+    postContent: {
+      displayName: 'PostContent';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    scheduledAt: {
-      displayName: 'ScheduledAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,18 @@ export namespace dispatchSocialPost {
   };
 
   /**
-   * Advance the social post state machine from draft to queued or published.
+   * Dispatch a social media post communicating the status or completion of a façade cleaning operation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly dispatchedAt: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engagementScore?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -99,15 +123,15 @@ export namespace dispatchSocialPost {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly mediaUrl: ActionParam.PrimitiveType<'string'>;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly platform: ActionParam.PrimitiveType<'string'>;
 
-    readonly postState: ActionParam.PrimitiveType<'string'>;
+    readonly postContent: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly scheduledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace dispatchSocialPost {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Advance the social post state machine from draft to queued or published.
+     * Dispatch a social media post communicating the status or completion of a façade cleaning operation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: dispatchSocialPost.Params,
@@ -132,29 +156,32 @@ export namespace dispatchSocialPost {
 }
 
 /**
- * Advance the social post state machine from draft to queued or published.
+ * Dispatch a social media post communicating the status or completion of a façade cleaning operation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} dispatchedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} [engagementScore]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} mediaUrl
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} platform
- * @param {ActionParam.PrimitiveType<"string">} postState
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledAt]
+ * @param {ActionParam.PrimitiveType<"string">} postContent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface dispatchSocialPost extends ActionDefinition<dispatchSocialPost.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'dispatchSocialPost';
-    description: 'Advance the social post state machine from draft to queued or published.';
+    description: 'Dispatch a social media post communicating the status or completion of a façade cleaning operation.';
     displayName: 'Dispatch Social Post';
     modifiedEntities: {
       SocialPostDispatch: {
